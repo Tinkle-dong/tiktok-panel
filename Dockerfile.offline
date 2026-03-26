@@ -1,0 +1,24 @@
+FROM swr.cn-north-4.myhuaweicloud.com/ddn-k8s/docker.io/node:20-alpine
+
+WORKDIR /app
+
+# 复制前端构建产物
+COPY client/dist ./client/dist
+
+# 复制已安装的依赖（离线）
+COPY server/node_modules ./server/node_modules
+COPY server/package*.json ./server/
+
+# 复制服务端源码
+COPY server/ ./server/
+
+# 创建数据目录
+RUN mkdir -p /app/data
+
+EXPOSE 3000
+
+ENV NODE_ENV=production
+ENV PORT=3000
+
+WORKDIR /app/server
+CMD ["node", "index.js"]
